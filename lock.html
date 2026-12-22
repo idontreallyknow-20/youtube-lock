@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube is locked</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="lock.css">
+  <script type="module" src="lock.js"></script>
+</head>
+<body>
+  <header class="top">
+    <span class="brand">YouTube Lock</span>
+    <span id="today" class="small"></span>
+  </header>
+
+  <main class="wrap">
+    <section class="status">
+      <h1 id="title">YouTube is locked</h1>
+      <p id="lede" class="lede"></p>
+      <div id="hearts" class="hearts" role="img"></div>
+      <p id="streak" class="small" hidden></p>
+      <div id="actions" class="actions" hidden></div>
+    </section>
+
+    <section id="card" class="card" hidden aria-live="polite">
+      <p id="qmeta" class="qmeta"></p>
+      <div id="prompt" class="prompt"></div>
+      <form id="form" autocomplete="off">
+        <div id="answerArea"></div>
+        <p id="hint" class="hint"></p>
+        <div class="row">
+          <button id="check" class="btn" type="submit">Check answer</button>
+          <span id="readBack" class="readback" aria-hidden="true"></span>
+        </div>
+      </form>
+      <div id="feedback" class="feedback" hidden></div>
+    </section>
+
+    <aside id="study" class="study" hidden>
+      <div>
+        <h2>Work on these</h2>
+        <ol id="weak" class="weak"></ol>
+        <p id="weakEmpty" class="small" hidden>Answer a few more questions and your weakest topics show up here.</p>
+      </div>
+      <div>
+        <h2>By unit</h2>
+        <ul id="units" class="units"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <a id="practiceLink" href="lock.html?mode=practice">Practise without unlocking</a>
+    <a href="options.html">Settings</a>
+  </footer>
+</body>
+</html>

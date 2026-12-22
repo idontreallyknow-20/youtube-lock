@@ -1,0 +1,92 @@
+/* YouTube Lock. Same ledger look as the gr12 math site: paper, ink, rose, sharp corners. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --paper: #fbf7f2;
+  --paper-2: #f4eee7;
+  --ink: #1f1b1e;
+  --dim: #6e6669;
+  --mute: #a39a9d;
+  --rule: #e6ddd8;
+  --rule-2: #cfc4bf;
+  --rose: #e05a7a;
+  --rose-soft: #f7d6de;
+  --rose-ink: #fff7f9;
+  --ok: #3f8a5a;
+  --ok-soft: #dcefe2;
+  --bad: #c9432f;
+  --bad-soft: #f8e0db;
+  --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --body: 'IBM Plex Sans', 'Segoe UI', Helvetica, sans-serif;
+  --mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --pop: cubic-bezier(.2, 1.4, .4, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141216;
+    --paper-2: #1c191e;
+    --ink: #f1e9ea;
+    --dim: #a89ea2;
+    --mute: #6c6367;
+    --rule: #2e2830;
+    --rule-2: #463f49;
+    --rose: #f06d8b;
+    --rose-soft: #3a2029;
+    --rose-ink: #1b1116;
+    --ok: #6cc088;
+    --ok-soft: #17261c;
+    --bad: #ef6a58;
+    --bad-soft: #2d1714;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.08; margin: 0; letter-spacing: -.01em; }
+p { margin: 0 0 .8em; }
+a { color: var(--rose); text-decoration: none; border-bottom: 1px solid var(--rose-soft); }
+a:hover { border-bottom-color: var(--rose); }
+var { font-family: var(--display); font-style: italic; }
+sup { font-size: .68em; line-height: 0; }
+button, input, select { font: inherit; color: inherit; }
+::selection { background: var(--rose-soft); }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+  font-weight: 600; cursor: pointer; text-decoration: none;
+  transition: transform .12s var(--ease), background .15s, color .15s, border-color .15s;
+}
+.btn:hover { background: var(--rose); border-color: var(--rose); color: var(--rose-ink); }
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule-2); }
+.btn.ghost:hover { border-color: var(--rose); color: var(--rose); background: transparent; }
+.btn.small { min-height: 34px; padding: 0 12px; font-size: 13px; }
+
+.small { font-size: 13px; color: var(--dim); }
+.num { font-family: var(--display); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Pixel hearts: the progress meter. */
+.hearts { display: flex; flex-wrap: wrap; gap: 6px; }
+.heart { width: 28px; height: 24px; display: block; shape-rendering: crispEdges; }
+.heart rect { fill: var(--rule-2); transition: fill .2s; }
+.heart.full rect { fill: var(--rose); }
+.heart.extra rect { fill: transparent; stroke: var(--rule-2); stroke-width: .5; }
+.heart.pop { animation: pop .5s var(--pop); }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

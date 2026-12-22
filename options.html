@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Lock settings</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <main class="page">
+    <h1>Settings</h1>
+
+    <div id="welcome" class="note" hidden>
+      <h2>Set it up once</h2>
+      <p>Tick the units your class has covered, then save. Settings stay open for 15 minutes after installing. After that, anything that loosens the lock takes a few questions first.</p>
+    </div>
+
+    <div id="gate" class="gate"></div>
+
+    <form id="form">
+      <fieldset>
+        <legend>Units to quiz you on</legend>
+        <div id="units" class="units"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What gets blocked</legend>
+        <label class="radio"><input type="radio" name="scope" value="all"> <span><b>All of YouTube</b>, until you answer questions. Shorts stay blocked even then.</span></label>
+        <label class="radio"><input type="radio" name="scope" value="shorts"> <span><b>Shorts only.</b> The rest of YouTube stays open.</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Unlock rules</legend>
+        <label class="field"><span>Questions per unlock</span><input type="number" name="questionsPerUnlock" min="1" max="10"></label>
+        <label class="field"><span>Minutes per unlock</span><input type="number" name="minutesPerUnlock" min="5" max="60" step="5"></label>
+        <label class="field"><span>Unlocks per day <small>0 keeps YouTube locked all day</small></span><input type="number" name="unlocksPerDay" min="0" max="10"></label>
+        <label class="field"><span>Questions to loosen settings</span><input type="number" name="settingsQuestions" min="3" max="10"></label>
+      </fieldset>
+
+      <div class="save-row">
+        <button class="btn" type="submit">Save settings</button>
+        <span id="saved" class="msg" role="status"></span>
+      </div>
+    </form>
+
+    <section class="section">
+      <h2>Make it harder to get around</h2>
+      <ol class="tips">
+        <li><b>Turn on "Allow in Incognito".</b> Otherwise an incognito window skips the lock. <button id="extPage" class="btn ghost small" type="button">Open this extension's page</button></li>
+        <li><b>Pin the extension</b> (puzzle-piece icon, then the pin) so you can see how long YouTube stays open.</li>
+        <li><b>Use one browser.</b> The lock only covers the browser it's installed in. If you also have Edge, load it there too: <span class="small">edge://extensions, Developer mode, Load unpacked, same folder.</span></li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>Your stats</h2>
+      <p id="statsLine" class="small"></p>
+      <button id="resetStats" class="btn ghost small" type="button">Reset stats</button>
+    </section>
+  </main>
+</body>
+</html>

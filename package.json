@@ -1,0 +1,12 @@
+﻿{
+  "name": "youtube-lock",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension: blocks YouTube Shorts, locks the rest of YouTube behind MHF4U questions.",
+  "scripts": {
+    "test": "node --test",
+    "icons": "node tools/make-icons.mjs",
+    "preview": "node tools/serve.mjs"
+  }
+}

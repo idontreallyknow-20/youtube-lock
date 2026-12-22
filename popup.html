@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube Lock</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { width: 320px; padding: 18px 18px 16px; }
+    .brand { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--dim); }
+    h1 { font-size: 30px; margin: 10px 0 4px; }
+    .sub { color: var(--dim); font-size: 13.5px; margin: 0 0 16px; }
+    .stack { display: grid; gap: 8px; }
+    .stack .btn { width: 100%; }
+    .today { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--dim); }
+  </style>
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <div class="brand">YouTube Lock</div>
+  <h1 id="status">Locked</h1>
+  <p id="sub" class="sub"></p>
+  <div id="buttons" class="stack"></div>
+  <p id="today" class="today"></p>
+</body>
+</html>
